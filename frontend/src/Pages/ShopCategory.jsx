@@ -2,6 +2,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import "./CSS/ShopCategory.css";
 import Item from "../Components/Item/Item";
+import { backend_url } from "../App";
 
 const ShopCategory = (props) => {
   const [allproducts, setAllProducts] = useState([]);
@@ -13,7 +14,8 @@ const ShopCategory = (props) => {
   useEffect(() => {
     const fetchInfo = async () => {
       try {
-        const response = await fetch("http://localhost:4000/allproducts");
+        const response = await fetch(`${backend_url}/allproducts`);
+
         if (!response.ok) {
           throw new Error("Failed to fetch products");
         }
@@ -76,16 +78,8 @@ const ShopCategory = (props) => {
     setVisibleCount((previous) => previous + 8);
   };
 
-  const scrollToProducts = () => {
-    document.getElementById("products-section")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  };
-
   return (
     <div className="shopcategory">
-
       {props.banner && (
         <div className="shopcategory-banner-container">
           <img
@@ -93,9 +87,6 @@ const ShopCategory = (props) => {
             className="shopcategory-banner"
             alt="Category banner"
           />
-
-
-
         </div>
       )}
 
@@ -136,10 +127,7 @@ const ShopCategory = (props) => {
         <p className="shopcategory-message">Loading products...</p>
       ) : (
         <>
-          <div
-            className="shopcategory-products"
-            id="products-section"
-          >
+          <div className="shopcategory-products" id="products-section">
             {visibleProducts.length > 0 ? (
               visibleProducts.map((item) => (
                 <Item
