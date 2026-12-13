@@ -29,7 +29,8 @@ const RelatedProducts = ({ category, id }) => {
       <hr />
       <div className="relatedproducts-item">
         {related
-          .filter((item) => id !== item.id)
+          // .filter((item) => id !== item.id)
+          .filter((item) => String(id) !== String(item.id))
           .map((item) => (
             <Item
               key={item.id}
